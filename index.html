@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>J RICK | Welcome</title>
+
+<style>
+:root {
+  --bg:#101827;
+  --line:rgba(190,205,232,.15);
+  --text:#edf2fb;
+  --muted:#9eacc2;
+  --blue:#8eacd8;
+  --lav:#b9a9d7;
+  --danger:#ff9b9b;
+  --good:#9bd8bd;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;min-height:100vh;
+  background:radial-gradient(ellipse at 15% 15%,#263b58 0,transparent 38%),
+  radial-gradient(ellipse at 85% 80%,#302b4a 0,transparent 34%),var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:grid;place-items:center;padding:28px;
+}
+button,input {font:inherit}
+.shell {
+  width:min(1080px,100%);min-height:650px;
+  display:grid;grid-template-columns:1.03fr .97fr;
+  border:1px solid var(--line);border-radius:28px;overflow:hidden;
+  background:rgba(19,30,48,.78);
+  box-shadow:0 28px 90px rgba(0,0,0,.35);
+  backdrop-filter:blur(18px);
+  animation:rise .7s ease both;
+}
+.intro {
+  padding:58px 54px;display:flex;flex-direction:column;
+  justify-content:space-between;
+  background:linear-gradient(145deg,rgba(122,155,202,.12),rgba(171,151,202,.07));
+  position:relative;overflow:hidden;
+}
+.intro:after {
+  content:"";position:absolute;width:320px;height:320px;
+  border:1px solid rgba(190,205,232,.12);border-radius:50%;
+  right:-150px;top:100px;
+  box-shadow:0 0 0 35px rgba(190,205,232,.025),0 0 0 75px rgba(190,205,232,.02);
+}
+.brand {font-size:14px;letter-spacing:.28em;font-weight:800;color:#dce7f8}
+.brand span {color:var(--lav)}
+.intro-copy {position:relative;z-index:1;max-width:430px}
+.eyebrow,.kicker {
+  color:var(--blue);font-size:11px;letter-spacing:.2em;font-weight:750;
+  text-transform:uppercase;
+}
+h1 {font-size:clamp(42px,5vw,64px);line-height:1.04;letter-spacing:-.055em;margin:18px 0 20px}
+h1 em {font-style:normal;color:#b8c9e5}
+.lead {color:var(--muted);line-height:1.8;font-size:15px;max-width:390px}
+.mini-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:390px;margin-top:36px}
+.mini {border:1px solid var(--line);background:rgba(207,220,245,.045);border-radius:15px;padding:15px}
+.mini b {display:block;font-size:13px;margin-bottom:6px}
+.mini small {color:var(--muted);font-size:11px;line-height:1.5}
+.foot {color:#7888a1;font-size:11px;letter-spacing:.04em}
+.auth-side {padding:48px;display:flex;align-items:center;justify-content:center}
+.auth {width:min(390px,100%)}
+.mobile-brand {display:none;color:#dce7f8;letter-spacing:.24em;font-weight:800;font-size:13px;margin-bottom:38px}
+.form-view {animation:fade .28s ease both}
+.form-view[hidden] {display:none}
+.kicker {color:var(--lav);letter-spacing:.18em}
+h2 {font-size:32px;letter-spacing:-.04em;margin:10px 0 8px}
+.sub {color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 28px}
+.field {margin:16px 0}
+.field label {display:block;color:#c8d3e5;font-size:12px;margin-bottom:8px}
+.input-wrap {position:relative}
+input {
+  width:100%;border:1px solid var(--line);border-radius:12px;
+  background:rgba(7,14,25,.34);padding:14px 15px;color:var(--text);
+  outline:none;transition:.2s;
+}
+input::placeholder {color:#71819a}
+input:focus {border-color:#91add8;box-shadow:0 0 0 3px rgba(142,172,216,.12)}
+.toggle {
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  border:0;background:none;color:#9fb1ca;font-size:11px;cursor:pointer;padding:5px;
+}
+.has-toggle {padding-right:55px}
+.rowline {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 20px;font-size:12px;color:var(--muted)}
+.remember {display:flex;align-items:center;gap:8px}
+.remember input {width:14px;height:14px;accent-color:#9eb8df}
+a {color:#b7c8e5;text-decoration:none}
+a:hover {text-decoration:underline}
+.primary {
+  width:100%;border:0;border-radius:12px;padding:14px 18px;
+  color:#111a2a;font-weight:800;
+  background:linear-gradient(110deg,#b6c9e7,#c4b5df);
+  cursor:pointer;transition:transform .2s,filter .2s;
+}
+.primary:hover {transform:translateY(-2px);filter:brightness(1.06)}
+.switch {color:var(--muted);text-align:center;font-size:12px;margin:22px 0 0}
+.switch a {font-weight:700}
+.message {min-height:20px;margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--danger)}
+.message.success {color:var(--good)}
+.back {display:inline-block;color:#aebdd3;font-size:12px;margin-top:20px}
+.dash-top {display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.avatar {
+  width:48px;height:48px;border-radius:15px;
+  background:linear-gradient(135deg,#8eacd8,#b9a9d7);
+  display:grid;place-items:center;color:#142033;font-weight:850;font-size:18px;
+}
+.dash-card {padding:22px;border:1px solid var(--line);border-radius:17px;background:rgba(210,224,247,.045);margin-top:14px}
+.dash-card small {color:var(--muted)}
+.dash-card h3 {margin:8px 0 5px;font-size:20px}
+@keyframes rise {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px) {
+  body {padding:14px}
+  .shell {grid-template-columns:1fr;min-height:0;border-radius:22px}
+  .intro {padding:28px 26px 30px;min-height:300px}
+  .intro-copy {margin-top:48px}
+  h1 {font-size:43px;margin:12px 0}
+  .lead {font-size:13px}
+  .mini-grid {margin-top:20px}
+  .mini {padding:12px}
+  .foot {margin-top:25px}
+  .auth-side {padding:36px 25px 42px}
+  .mobile-brand {display:block}
+  .intro .brand {display:none}
+}
+@media(max-width:390px) {
+  .intro {padding:24px 20px}
+  .auth-side {padding:30px 20px}
+  .mini-grid {gap:8px}
+  .mini small {font-size:10px}
+}
+</style>
+</head>
+
+<body>
+<main class="shell">
+
+<section class="intro">
+  <div class="brand">J <span>RICK</span></div>
+
+  <div class="intro-copy">
+    <div class="eyebrow">A space of your own</div>
+    <h1>Make room for<br><em>what's next.</em></h1>
+    <p class="lead">
+      A simple place to sign in, manage your profile,
+      and keep your personal space organized.
+    </p>
+
+    <div class="mini-grid">
+      <div class="mini">
+        <b>01 / Your space</b>
+        <small>A clean, focused dashboard after sign in.</small>
+      </div>
+      <div class="mini">
+        <b>02 / Simple access</b>
+        <small>Login and account creation in one place.</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">J RICK · PERSONAL ACCESS PORTAL</div>
+</section>
+
+<section class="auth-side">
+<div class="auth">
+
+<div class="mobile-brand">J <span style="color:#b9a9d7">RICK</span></div>
+
+<!-- LOGIN -->
+<section class="form-view" id="loginView">
+  <div class="kicker">Welcome back</div>
+  <h2>Sign in.</h2>
+  <p class="sub">Enter your details to access your account.</p>
+
+  <form id="loginForm">
+    <div class="field">
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com" required>
+    </div>
+
+    <div class="field">
+      <label for="loginPassword">Password</label>
+      <div class="input-wrap">
+        <input class="has-toggle" id="loginPassword" type="password" placeholder="Enter your password" required>
+        <button class="toggle" type="button" data-toggle="loginPassword">SHOW</button>
+      </div>
+    </div>
+
+    <div class="rowline">
+      <label class="remember"><input id="remember" type="checkbox"> Remember me</label>
+      <a href="#" data-view="forgot">Forgot password?</a>
+    </div>
+
+    <button class="primary" type="submit">Sign in →</button>
+    <p class="message" id="loginMessage" role="status"></p>
+  </form>
+
+  <p class="switch">New here? <a href="#" data-view="signup">Create an account</a></p>
+</section>
+
+<!-- SIGN UP -->
+<section class="form-view" id="signupView" hidden>
+  <div class="kicker">Get started</div>
+  <h2>Create account.</h2>
+  <p class="sub">Set up your J RICK account in a few steps.</p>
+
+  <form id="signupForm">
+    <div class="field">
+      <label for="fullName">Full name</label>
+      <input id="fullName" type="text" placeholder="Your name" required>
+    </div>
+
+    <div class="field">
+      <label for="signupEmail">Email address</label>
+      <input id="signupEmail" type="email" placeholder="you@example.com" required>
+    </div>
+
+    <div class="field">
+      <label for="signupPassword">Password</label>
+      <div class="input-wrap">
+        <input class="has-toggle" id="signupPassword" type="password" placeholder="Create a password" minlength="6" required>
+        <button class="toggle" type="button" data-toggle="signupPassword">SHOW</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="confirmPassword">Confirm password</label>
+      <div class="input-wrap">
+        <input class="has-toggle" id="confirmPassword" type="password" placeholder="Enter it again" required>
+        <button class="toggle" type="button" data-toggle="confirmPassword">SHOW</button>
+      </div>
+    </div>
+
+    <button class="primary" type="submit">Create account →</button>
+    <p class="message" id="signupMessage" role="status"></p>
+  </form>
+
+  <p class="switch">Already have an account? <a href="#" data-view="login">Sign in</a></p>
+</section>
+
+<!-- FORGOT PASSWORD -->
+<section class="form-view" id="forgotView" hidden>
+  <div class="kicker">Account recovery</div>
+  <h2>Reset password.</h2>
+  <p class="sub">Enter the email on your account and choose a new password.</p>
+
+  <form id="forgotForm">
+    <div class="field">
+      <label for="forgotEmail">Email address</label>
+      <input id="forgotEmail" type="email" placeholder="you@example.com" required>
+    </div>
+
+    <div class="field">
+      <label for="newPassword">New password</label>
+      <div class="input-wrap">
+        <input class="has-toggle" id="newPassword" type="password" placeholder="New password" minlength="6" required>
+        <button class="toggle" type="button" data-toggle="newPassword">SHOW</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="newConfirm">Confirm new password</label>
+      <div class="input-wrap">
+        <input class="has-toggle" id="newConfirm" type="password" placeholder="Confirm new password" required>
+        <button class="toggle" type="button" data-toggle="newConfirm">SHOW</button>
+      </div>
+    </div>
+
+    <button class="primary" type="submit">Reset password →</button>
+    <p class="message" id="forgotMessage" role="status"></p>
+  </form>
+
+  <a class="back" href="#" data-view="login">← Back to sign in</a>
+</section>
+
+<!-- DASHBOARD -->
+<section class="form-view" id="dashboardView" hidden>
+  <div class="dash-top">
+    <div>
+      <div class="kicker">J RICK / DASHBOARD</div>
+      <h2 style="margin-bottom:0">You're in.</h2>
+    </div>
+    <div class="avatar" id="avatar">J</div>
+  </div>
+
+  <p class="sub" id="welcomeText">Welcome to your personal space.</p>
+
+  <div class="dash-card">
+    <small>ACCOUNT</small>
+    <h3 id="dashName">Your name</h3>
+    <small id="dashEmail">you@example.com</small>
+  </div>
+
+  <div class="dash-card">
+    <small>STATUS</small>
+    <h3>Signed in</h3>
+    <small>Your local demo session is active on this browser.</small>
+  </div>
+
+  <button class="primary" id="logoutButton" style="margin-top:22px">Log out</button>
+</section>
+
+</div>
+</section>
+</main>
+
+<script>
+const USERS_KEY = "jr_users_v1";
+const SESSION_KEY = "jr_session_v1";
+
+const $ = id => document.getElementById(id);
+
+function readUsers() {
+  try {
+    return JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveUsers(users) {
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+}
+
+async function hashPassword(password) {
+  if (!window.crypto || !crypto.subtle) {
+    throw new Error("Password hashing unavailable. Open the HTTPS GitHub Pages link.");
+  }
+
+  const bytes = new TextEncoder().encode(password);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+
+  return Array.from(new Uint8Array(digest))
+    .map(b => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function showView(name) {
+  ["login", "signup", "forgot", "dashboard"].forEach(view => {
+    $(view + "View").hidden = view !== name;
+  });
+
+  ["loginMessage", "signupMessage", "forgotMessage"].forEach(id => {
+    if ($(id)) {
+      $(id).textContent = "";
+      $(id).className = "message";
+    }
+  });
+}
+
+document.querySelectorAll("[data-view]").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    showView(link.dataset.view);
+  });
+});
+
+document.querySelectorAll("[data-toggle]").forEach(button => {
+  button.addEventListener("click", () => {
+    const field = $(button.dataset.toggle);
+    const visible = field.type === "password";
+
+    field.type = visible ? "text" : "password";
+    button.textContent = visible ? "HIDE" : "SHOW";
+  });
+});
+
+function setMessage(id, message, success = false) {
+  const element = $(id);
+  element.textContent = message;
+  element.className = success ? "message success" : "message";
+}
+
+function openDashboard(user) {
+  $("dashName").textContent = user.name;
+  $("dashEmail").textContent = user.email;
+
+  $("welcomeText").textContent =
+    "Welcome to your personal space, " + user.name.split(" ")[0] + ".";
+
+  $("avatar").textContent =
+    user.name.trim().charAt(0).toUpperCase() || "J";
+
+  showView("dashboard");
+}
+
+// CREATE ACCOUNT
+$("signupForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const name = $("fullName").value.trim();
+  const email = $("signupEmail").value.trim().toLowerCase();
+  const password = $("signupPassword").value;
+  const confirm = $("confirmPassword").value;
+
+  if (password !== confirm) {
+    return setMessage("signupMessage", "Your passwords do not match.");
+  }
+
+  if (password.length < 6) {
+    return setMessage("signupMessage", "Use at least 6 characters for this demo.");
+  }
+
+  const users = readUsers();
+
+  if (users.some(user => user.email === email)) {
+    return setMessage("signupMessage", "An account with this email already exists.");
+  }
+
+  try {
+    const passwordHash = await hashPassword(password);
+    const user = {name, email, passwordHash};
+
+    users.push(user);
+    saveUsers(users);
+
+    sessionStorage.setItem(SESSION_KEY, email);
+    openDashboard(user);
+  } catch (error) {
+    setMessage("signupMessage", error.message);
+  }
+});
+
+// LOGIN
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const email = $("loginEmail").value.trim().toLowerCase();
+  const password = $("loginPassword").value;
+
+  try {
+    const hash = await hashPassword(password);
+
+    const user = readUsers().find(
+      item => item.email === email && item.passwordHash === hash
+    );
+
+    if (!user) {
+      return setMessage("loginMessage", "Email or password is incorrect.");
+    }
+
+    if ($("remember").checked) {
+      localStorage.setItem(SESSION_KEY, email);
+      sessionStorage.removeItem(SESSION_KEY);
+    } else {
+      sessionStorage.setItem(SESSION_KEY, email);
+      localStorage.removeItem(SESSION_KEY);
+    }
+
+    openDashboard(user);
+  } catch (error) {
+    setMessage("loginMessage", error.message);
+  }
+});
+
+// RESET PASSWORD
+$("forgotForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const email = $("forgotEmail").value.trim().toLowerCase();
+  const password = $("newPassword").value;
+  const confirm = $("newConfirm").value;
+
+  if (password !== confirm) {
+    return setMessage("forgotMessage", "Your new passwords do not match.");
+  }
+
+  const users = readUsers();
+  const index = users.findIndex(user => user.email === email);
+
+  if (index < 0) {
+    return setMessage("forgotMessage", "No account was found with that email.");
+  }
+
+  try {
+    users[index].passwordHash = await hashPassword(password);
+    saveUsers(users);
+
+    setMessage("forgotMessage", "Password updated. You can now sign in.", true);
+    $("forgotForm").reset();
+  } catch (error) {
+    setMessage("forgotMessage", error.message);
+  }
+});
+
+// LOGOUT
+$("logoutButton").addEventListener("click", () => {
+  sessionStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(SESSION_KEY);
+
+  $("loginForm").reset();
+  showView("login");
+});
+
+// RESTORE REMEMBERED SESSION
+(function restoreSession() {
+  const email =
+    sessionStorage.getItem(SESSION_KEY) ||
+    localStorage.getItem(SESSION_KEY);
+
+  if (!email) return;
+
+  const user = readUsers().find(item => item.email === email);
+
+  if (user) {
+    openDashboard(user);
+  } else {
+    sessionStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(SESSION_KEY);
+  }
+})();
+</script>
+
+</body>
+</html>
